@@ -61,18 +61,19 @@ bindsym $mod+Shift+q kill
 for_window [class=".*"] inhibit_idle fullscreen
 for_window [app_id=".*"] inhibit_idle fullscreen
 
-### Lockscreen
+### Lockscreen (swaylock-effects)
 
 set $idle_bright 300
 set $idle_lock 600
 set $idle_screen 610
 set $idle_cfg /home/master/.config/swaylock/config
-set $swayidle_content   timeout 300 'notify-send "5 minutes until lock"' \
-						timeout 540 'notify-send "1 minutes until lock"' \
-						timeout $idle_bright 'brightnessctl set 20%' resume 'brightnessctl set 100%' \
-						timeout $idle_lock 'swaylock -f -c 000000 -C $idle_cfg' \
-						timeout $idle_screen 'swaymsg "output * dpms off"' resume 'swaymsg "output * dpms on"' \
-          				before-sleep 'swaylock -c 000000 -C $idle_cfg'
+set $lock_effect --clock --indicator --indicator-radius 60 --screenshots --effect-blur 7x5 --ring-color 161616
+set $swayidle_content	timeout 300 'notify-send "5 minutes until lock"' \
+			timeout 540 'notify-send "1 minutes until lock"' \
+			timeout $idle_bright 'brightnessctl set 20%' resume 'brightnessctl set 100%' \
+			timeout $idle_lock 'swaylock -f -c 000000 -C $idle_cfg $lock_effect' \
+			timeout $idle_screen 'swaymsg "output * dpms off"' resume 'swaymsg "output * dpms on"' \
+          	before-sleep 'swaylock -c 000000 -C $idle_cfg'
 
 # Start lockscreen countdown on launch
 exec swayidle -w $swayidle_content
