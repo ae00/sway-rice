@@ -5,3 +5,4 @@ Sway backup files
 - waybar
 - alacritty
 - conky
+- swaylock-effects
