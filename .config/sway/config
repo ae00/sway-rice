@@ -7,6 +7,7 @@
 input * {
     xkb_layout "se"
 }
+
 ### Variables
 #
 # Logo key. Use Mod1 for Alt.
@@ -73,7 +74,7 @@ set $swayidle_content	timeout 300 'notify-send "5 minutes until lock"' \
 			timeout $idle_bright 'brightnessctl set 20%' resume 'brightnessctl set 100%' \
 			timeout $idle_lock 'swaylock -f -c 000000 -C $idle_cfg $lock_effect' \
 			timeout $idle_screen 'swaymsg "output * dpms off"' resume 'swaymsg "output * dpms on"' \
-          	before-sleep 'swaylock -c 000000 -C $idle_cfg'
+          		before-sleep 'swaylock -c 000000 -C $idle_cfg'
 
 # Start lockscreen countdown on launch
 exec swayidle -w $swayidle_content
