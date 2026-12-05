@@ -5,6 +5,6 @@ swayidle \
     resume 'swaymsg "output * dpms on"' &
 # Locks the screen immediately
 #swaylock -c 550000
-swaylock --clock --indicator --indicator-radius 60 --ring-color 161616 --fade-in 5
+swaylock --clock --indicator-radius 60 --ring-color 161616 --fade-in 2 --grace 3
 # Kills last background task so idle timer doesn't keep running
 kill %%
