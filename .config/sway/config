@@ -71,7 +71,7 @@ set $lock_effect --clock --indicator-radius 60 --ring-color 161616 --fade-in 2 -
 set $swayidle_content	timeout 240 'notify-send "1 minutes until lock"' \
 			timeout $idle_lock 'swaylock -f -c 000000 -C $idle_cfg $lock_effect' \
 			timeout $idle_screen 'swaymsg "output * dpms off"' resume 'swaymsg "output * dpms on"' \
-          		before-sleep 'swaylock -c 000000 -C $idle_cfg'
+          	before-sleep 'swaylock -c 000000 -C $idle_cfg'
 
 # Start lockscreen countdown on launch
 exec swayidle -w $swayidle_content
