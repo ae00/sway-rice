@@ -78,9 +78,9 @@ Rectangle {
                     //leftPadding: 16
                     color: "white"
                     selectionColor: "#161616"
-		    placeholderText: "Username"
+		    		placeholderText: "Username"
                     placeholderTextColor: "#66f2f2f2"
-		    horizontalAlignment: Text.AlignHCenter
+		    		horizontalAlignment: Text.AlignHCenter
 
                     background: Rectangle {
                         id: textback
@@ -165,7 +165,7 @@ Rectangle {
                     selectionColor: "#000000" // 454545
                     placeholderText: "Password"
                     placeholderTextColor: "#66f2f2f2"
-		    horizontalAlignment: Text.AlignHCenter
+		    		horizontalAlignment: Text.AlignHCenter
 
                     background: Rectangle {
                         id: textback1
