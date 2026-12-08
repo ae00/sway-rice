@@ -66,7 +66,7 @@ Rectangle {
                 // radius: 18
                 width: 360
                 height: 38
-		Layout.topMargin: 400
+				Layout.topMargin: 400 // Move down login screen
 
                 TextField {
                     id: nameinput
