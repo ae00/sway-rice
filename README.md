@@ -6,3 +6,4 @@ Sway backup files
 - alacritty
 - conky
 - swaylock-effects
+- sddm
