@@ -36,7 +36,6 @@ conky.config = {
 	font = 'sans:size=9',
 	out_to_x = false,
 	out_to_wayland= true,
-	#output_backend = 'x11',
 	own_window_argb_visual=true,
 
 	color1 = '#c13434',
