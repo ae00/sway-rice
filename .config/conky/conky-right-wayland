@@ -37,8 +37,8 @@ conky.config = {
 	pixelsize=5,
 	color1 = '#c13434',
 	color1 = '#b00526',
-	out_to_x = false,
-	out_to_wayland = true,
+	out_to_x=false,
+	out_to_wayland=true,
 	own_window_argb_visual=true,
 
 };
