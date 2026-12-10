@@ -39,7 +39,6 @@ conky.config = {
 	color1 = '#b00526',
 	out_to_x = false,
 	out_to_wayland = true,
-	#output_backend = 'x11',
 	own_window_argb_visual=true,
 
 };
