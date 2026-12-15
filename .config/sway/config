@@ -89,7 +89,7 @@ bindsym $mod+x exec notify-send "Lockscreen turned on" && exec swayidle -w $sway
 bindsym $mod+Shift+x exec killall swayidle && exec notify-send "Lockscreen turned off"
 
 # Start lockscreen
-set $lock exec bash ~/.config/sway/lock
+set $lock exec bash ~/.config/swaylock/lock
 bindsym $mod+l exec $lock
 
 # Floating windows
