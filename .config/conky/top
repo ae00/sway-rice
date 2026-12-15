@@ -38,7 +38,6 @@ conky.config = {
 	out_to_wayland=true,
 	own_window_argb_visual=true,
 
-	color1 = '#c13434',
 	color1 = '#B00526',
 
 };
