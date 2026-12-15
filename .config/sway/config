@@ -4,15 +4,11 @@
 #
 # Read `man 5 sway` for a complete reference.
 
-input * {
-    xkb_layout "se"
-}
-
 ### Variables
 #
 # Logo key. Use Mod1 for Alt.
 set $mod Mod4
-# Home row direction keys, like vim
+
 # Your preferred terminal emulator
 set $term alacritty --config-file /home/master/.config/alacritty/alacritty-wayland.toml
 # Your preferred application launcher
@@ -21,7 +17,28 @@ set $menu wmenu-run
 ### Output configuration
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
-#output * bg /home/master/.config/wallpaper/archlinux-red.png fill
+output * bg /home/master/.config/wallpaper/archlinux-red.png fill
+#
+# Example configuration:
+#
+#   output HDMI-A-1 resolution 1920x1080 position 1920,0
+#
+# You can get the names of your outputs by running: swaymsg -t get_outputs
+
+### Input configuration
+#
+# Example configuration:
+#
+#   input type:touchpad {
+#       dwt enabled
+#       tap enabled
+#       natural_scroll enabled
+#       middle_emulation enabled
+#   }
+#
+input type:keyboard {
+		xkb_layout "se"
+}
 
 # Font size controls the titlebar size
 font pango:dejavu 10
@@ -31,16 +48,13 @@ gaps inner 30
 gaps outer 30
 gaps right 120
 
-#gaps top 50
-#gaps bottom 10
+# Client colors
+include "/home/master/.cache/wal/colors-sway"
 
 # Borders
 hide_edge_borders smart
 default_border pixel 2
 default_floating_border pixel 4
-
-# Client colors
-include "/home/master/.cache/wal/colors-sway"
 
 # class                 border  backgr. text    indicator child_border
 client.focused 		$color0 $color0 $color1 $color7 $color1
@@ -50,17 +64,6 @@ client.placeholder      $color1 #000000 #ffffff #000000 #0c0c0c
 client.unfocused	#000000 #000000 #ffffff #000000 #000000
 
 client.background       #ffffff
-
-### Key bindings
-# Start a terminal
-bindsym $mod+Return exec $term
-bindsym mod5+Return exec $term
-
-# Kill focused window
-bindsym $mod+Shift+q kill
-
-for_window [class=".*"] inhibit_idle fullscreen
-for_window [app_id=".*"] inhibit_idle fullscreen
 
 ### Lockscreen (swaylock-effects)
 
@@ -72,7 +75,7 @@ set $lock_effect --clock --indicator-radius 60 --ring-color 161616 --fade-in 2 -
 set $swayidle_content	timeout 240 'notify-send "1 minutes until lock"' \
 			timeout $idle_lock 'swaylock -f -c 000000 -C $idle_cfg $lock_effect' \
 			timeout $idle_screen 'swaymsg "output * dpms off"' resume 'swaymsg "output * dpms on"' \
-          	timeout $idle_screen2 'pgrep -x swaylock >/dev/null && swaymsg "output * dpms off"' \
+          		timeout $idle_screen2 'pgrep -x swaylock >/dev/null && swaymsg "output * dpms off"' \
 			resume 'swaymsg "output * dpms on"' \
 			before-sleep 'swaylock -c 000000 -C $idle_cfg'
 
@@ -89,51 +92,35 @@ bindsym $mod+Shift+x exec killall swayidle && exec notify-send "Lockscreen turne
 set $lock exec bash ~/.config/sway/lock
 bindsym $mod+l exec $lock
 
-# Toggle screen on/off
-bindsym --locked $mod+Shift+n exec swaymsg "output eDP-1 dpms toggle"
-
-# Toggle brightness
-bindsym $mod+n exec sh /home/master/.config/sh/brightness
-
-# Rofi launcher
-set $rofi_cfg /home/master/.cache/wal/colors-rofi-dark.rasi
-
-bindsym $mod+d exec --no-startup-id rofi -config $rofi_cfg -show run -disable-history -auto-select
-bindsym $mod+Shift+d exec --no-startup-id rofi -config $rofi_cfg -show drun -disable-history -auto-select
-
-#-run-shell-command 'alacritty --config-file /home/master/.config/alacritty/alacritty-wayland.toml -e {cmd}'
-bindsym $mod+u exec --no-startup-id rofi -config $rofi_cfg -show filebrowser -auto-select
-bindsym $mod+f exec --no-startup-id rofi -config $rofi_cfg -show window -auto-select
-bindsym $mod+c exec --no-startup-id rofi -config $rofi_cfg -show calc -disable-history
-
-# File explorer
-bindsym $mod+g exec --no-startup-id $term -o 'window.padding.x=0' -o 'window.padding.y=0' -e ranger
-
-#navigate workspaces next / previous
-bindsym Shift+Ctrl+Right workspace next
-bindsym Shift+Ctrl+Left workspace prev
-
-bindsym mod5+Right workspace next
-bindsym mod5+Left workspace prev
-
 # Floating windows
 for_window [app_id="org.pulseaudio.pavucontrol"] floating on
 for_window [title="KeePassXC"] floating on
 for_window [app_id="flameshot"] floating on
 for_window [title="Steam Settings"] floating on
+
 for_window [title="Friends List"] resize set width 500 px , border none
 for_window [title="Steam"] border none
 
-#for_window [class="Spotify"] resize set width 500 px
-
-# Flameshot
-bindsym $mod+p exec flameshot gui
-
-# Move window to bottom right
-# old rice
 bindsym $mod+i floating toggle; resize set 546 307; move position 1166 748; sticky toggle
-# new rice
-#bindsym $mod+i floating toggle; resize set 546 307; move position 1366 800; sticky toggle
+
+# You can also configure each device individually.
+# Read `man 5 sway-input` for more information about this section.
+
+### Key bindings
+#
+# Basics:
+#
+    # Start a terminal
+    bindsym $mod+Return exec $term
+    bindsym mod5+Return exec $term
+
+    # Kill focused window
+    bindsym $mod+Shift+q kill
+
+    # Start your launcher
+    # Rofi launcher
+    set $rofi_cfg /home/master/.cache/wal/colors-rofi-dark.rasi
+    bindsym $mod+d exec --no-startup-id rofi -config $rofi_cfg -show run -disable-history -auto-select
 
     # Drag floating windows by holding down $mod and left mouse button.
     # Resize them with right mouse button + $mod.
@@ -150,13 +137,13 @@ bindsym $mod+i floating toggle; resize set 546 307; move position 1166 748; stic
 #
 # Moving around:
 #
-    # Or use $mod+[up|down|left|right]
+    # Move your focus around
     bindsym $mod+Left focus left
     bindsym $mod+Down focus down
     bindsym $mod+Up focus up
     bindsym $mod+Right focus right
 
-    # Ditto, with arrow keys
+    # Move the focused window with the same, but add Shift
     bindsym $mod+Shift+Left move left
     bindsym $mod+Shift+Down move down
     bindsym $mod+Shift+Up move up
@@ -194,6 +181,7 @@ bindsym $mod+i floating toggle; resize set 546 307; move position 1166 748; stic
     # You can "split" the current object of your focus with
     # $mod+b or $mod+v, for horizontal and vertical splits
     # respectively.
+    # old : splith b
     bindsym $mod+h splith
     bindsym $mod+v splitv
 
@@ -203,7 +191,7 @@ bindsym $mod+i floating toggle; resize set 546 307; move position 1166 748; stic
     bindsym $mod+e layout toggle split
 
     # Make the current focus fullscreen
-    bindsym $mod+Shift+f fullscreen
+    bindsym $mod+f fullscreen
 
     # Toggle the current focus between tiling and floating mode
     bindsym $mod+Shift+space floating toggle
@@ -220,6 +208,8 @@ bindsym $mod+i floating toggle; resize set 546 307; move position 1166 748; stic
     # You can send windows there and get them back later.
 
     # Move the currently focused window to the scratchpad
+
+    #old: minus
     bindsym $mod+Shift+z move scratchpad
 
     # Show the next scratchpad window or hide the focused scratchpad window.
@@ -229,11 +219,10 @@ bindsym $mod+i floating toggle; resize set 546 307; move position 1166 748; stic
 # Resizing containers:
 #
 mode "resize" {
-    # Ditto, with arrow keys
-    bindsym Left resize shrink width 10 px
-    bindsym Down resize grow height 10 px
-    bindsym Up resize shrink height 10 px
-    bindsym Right resize grow width 10 px
+    bindsym Left resize shrink width 10px
+    bindsym Down resize grow height 10px
+    bindsym Up resize shrink height 10px
+    bindsym Right resize grow width 10px
 
     # Return to default mode
     bindsym Return mode "default"
@@ -248,16 +237,24 @@ bindsym $mod+r mode "resize"
     bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -5%
     bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +5%
     bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
+
+    # Special keys to control media via playerctl
+    bindsym --locked XF86AudioPlay exec playerctl play-pause
+    bindsym --locked XF86AudioPause exec playerctl play-pause
+    bindsym --locked XF86AudioPrev exec playerctl previous
+    bindsym --locked XF86AudioNext exec playerctl next
+    bindsym --locked XF86AudioStop exec playerctl stop
+
     # Special keys to adjust brightness via brightnessctl
     bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
     bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+
     # Special key to take a screenshot with grim
-    bindsym Print exec flameshot gui
+    bindsym Print exec grim
 
 include /etc/sway/config.d/*
 
-exec --no-startup-id swaybg -i /home/master/.config/wallpaper/archlinux-red.png;
-exec --no-startup-id conky -c /home/master/.config/conky/conky-right-wayland;
-exec --no-startup-id conky -c /home/master/.config/conky/rss-wayland;
-
-exec --no-startup-id waybar -c /home/master/.config/waybar/config.jsonc;
+exec --no-startup-id conky	-c /home/master/.config/conky/top;
+exec --no-startup-id conky	-c /home/master/.config/conky/right;
+exec --no-startup-id swaybg	-i /home/master/.config/wallpaper/archlinux-red.png;
+exec --no-startup-id waybar	-c /home/master/.config/waybar/config.jsonc;
