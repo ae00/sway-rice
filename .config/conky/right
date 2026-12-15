@@ -35,7 +35,6 @@ conky.config = {
 	xftalpha = 0.75,
 	font = 'sans:size=5',
 	pixelsize=5,
-	color1 = '#c13434',
 	color1 = '#b00526',
 	out_to_x=false,
 	out_to_wayland=true,
