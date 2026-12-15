@@ -160,7 +160,7 @@ bindsym $mod+i floating toggle; resize set 546 307; move position 1166 748; stic
 # Layout stuff:
 #
     # You can "split" the current object of your focus with
-    # $mod+b or $mod+v, for horizontal and vertical splits
+    # $mod+h or $mod+v, for horizontal and vertical splits
     # respectively.
     bindsym $mod+h splith
     bindsym $mod+v splitv
