@@ -1,45 +1,23 @@
 conky.config = {
---!/usr/bin/conky -d -c
---#	.conkyrc configuration
-	alignment = 'top_right',
 	background = false,
-	cpu_avg_samples = 2,
+	update_interval = 1.0,
+	use_xft = true,
+	font = 'sans:size=11',
+	default_color = '#ffffff',
+	color1 = '#77aaff',
+	own_window = true,
+	own_window_type = 'override',
+	own_window_transparent = true,
+	own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
 	double_buffer = true,
-	draw_borders = false,
-	draw_graph_borders = false,
-	draw_outline = false,
-	draw_shades = false,
+	alignment = 'top_right',
 	gap_x = 10,
 	gap_y = 50,
-	max_specials = '1024',
-	max_user_text = 10000,
---maximum_width 180
---minimum_size 850
-	net_avg_samples = 2,
-	no_buffers = true,
-	override_utf8_locale = true,
-	own_window = true,
-	own_window_colour = '#000000',
-	own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
-	own_window_transparent = true,
-	own_window_type = 'override',
-	pad_percents = 2,
-	short_units = true,
-	stippled_borders = 3,
-	text_buffer_size = 8000,
-	total_run_times = 0,
-	update_interval = 1.0,
-	uppercase = false,
-	use_spacer = 'right',
-	use_xft = true,
-	xftalpha = 0.75,
-	font = 'sans:size=5',
-	pixelsize=5,
-	color1 = '#b00526',
-	out_to_x=false,
-	out_to_wayland=true,
-	own_window_argb_visual=true,
-
+	draw_shades = false,
+	draw_outline = false,
+	draw_borders = false,
+	draw_graph_borders = false,
+	color1 = '#B00526',
 };
 
 conky.text = [[
@@ -70,7 +48,7 @@ ${color ffffff}${memperc}% / ${memmax}
 ${color 333333}${membar 20 5}
 
 ${color1}Disk space
-${color ffffff}${fs_used /}/${fs_size /}
+${color #ffffff}${execi 60 df -BG --output=used,size /home | awk 'NR==2 {print $1 "/" $2}'}
 
 ${color1}Network
 ${color1}U ${color ffffff}${upspeed wlan0}
@@ -92,5 +70,5 @@ ${color1}WIFI Quality
 ${color ffffff}${wireless_link_qual_perc wlan0}%
 
 ${color1}Battery
-${color ffffff}${battery_percent all}%
+${color ffffff}${battery_percent BAT1}%
 ]];
