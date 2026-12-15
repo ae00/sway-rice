@@ -84,9 +84,6 @@ for_window [title="Steam"] border none
 
 bindsym $mod+i floating toggle; resize set 546 307; move position 1166 748; sticky toggle
 
-# You can also configure each device individually.
-# Read `man 5 sway-input` for more information about this section.
-
 ### Key bindings
 #
 # Basics:
