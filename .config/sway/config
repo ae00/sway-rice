@@ -184,9 +184,6 @@ bindsym $mod+i floating toggle; resize set 546 307; move position 1166 748; stic
 #
 # Scratchpad:
 #
-    # Sway has a "scratchpad", which is a bag of holding for windows.
-    # You can send windows there and get them back later.
-
     # Move the currently focused window to the scratchpad
     bindsym $mod+Shift+z move scratchpad
 
