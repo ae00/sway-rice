@@ -192,8 +192,6 @@ bindsym $mod+i floating toggle; resize set 546 307; move position 1166 748; stic
     # You can send windows there and get them back later.
 
     # Move the currently focused window to the scratchpad
-
-    #old: minus
     bindsym $mod+Shift+z move scratchpad
 
     # Show the next scratchpad window or hide the focused scratchpad window.
