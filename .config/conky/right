@@ -17,6 +17,8 @@ conky.config = {
 	draw_outline = false,
 	draw_borders = false,
 	draw_graph_borders = false,
+	out_to_x=false,
+	out_to_wayland=true,
 	color1 = '#B00526',
 };
 
