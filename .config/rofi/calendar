@@ -1,10 +1,27 @@
-today=$(date +%-d)
-cal | python3 -c '
-import re, sys
-day = sys.argv[1]
-text = sys.stdin.read()
-print(re.sub(r"(?<!\S)" + re.escape(day) + r"(?!\S)",
-             lambda m: f"<span foreground=\"#ff5555\"><b>{m.group()}</b></span>",
-             text),
-      end="")
-' "$today" | rofi -dmenu -markup-rows -config /home/master/.cache/wal/colors-rofi-dark.rasi
+python3 - <<'PY' | rofi -dmenu -markup-rows -config /home/master/.cache/wal/colors-rofi-dark.rasi
+import calendar
+import datetime
+import re
+import subprocess
+
+today = datetime.date.today()
+current = subprocess.check_output(
+    ["cal", str(today.month), str(today.year)], text=True
+)
+next_month = today.replace(day=28) + datetime.timedelta(days=4)
+next_month = next_month.replace(day=1)
+
+# Color today's number in the current month's calendar only.
+current = re.sub(
+    rf"(?<!\S){today.day}(?!\S)",
+    lambda m: f'<span foreground="#ff5555"><b>{m.group()}</b></span>',
+    current,
+    count=1,
+)
+
+following = subprocess.check_output(
+    ["cal", str(next_month.month), str(next_month.year)], text=True
+)
+print(current.rstrip())
+print(following, end="")
+PY
