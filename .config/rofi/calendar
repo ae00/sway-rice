@@ -1,5 +1,4 @@
 python3 - <<'PY' | rofi -dmenu -markup-rows -config /home/master/.cache/wal/colors-rofi-dark.rasi -theme-str 'window { width: 13.2%; location: south east; anchor: south east; x-offset: -12px; y-offset: -12px; } listview { scrollbar: false; } mainbox { children: [listview]; }'
-
 import calendar
 import datetime
 import re
@@ -7,7 +6,7 @@ import subprocess
 
 today = datetime.date.today()
 current = subprocess.check_output(
-    ["cal", str(today.month), str(today.year)], text=True
+    ["cal", "-m", str(today.month), str(today.year)], text=True
 )
 next_month = today.replace(day=28) + datetime.timedelta(days=4)
 next_month = next_month.replace(day=1)
@@ -21,7 +20,7 @@ current = re.sub(
 )
 
 following = subprocess.check_output(
-    ["cal", str(next_month.month), str(next_month.year)], text=True
+    ["cal", "-m", str(next_month.month), str(next_month.year)], text=True
 )
 print(current.rstrip())
 print(following, end="")
