@@ -1,4 +1,4 @@
-python3 - <<'PY' | rofi -dmenu -markup-rows -config /home/master/.cache/wal/colors-rofi-dark.rasi
+python3 - <<'PY' | rofi -dmenu -markup-rows -config /home/master/.cache/wal/colors-rofi-dark.rasi -theme-str 'window { width: 14%; }'
 import calendar
 import datetime
 import re
