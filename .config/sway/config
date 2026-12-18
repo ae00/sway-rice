@@ -100,6 +100,7 @@ bindsym $mod+i floating toggle; resize set 546 307; move position 1166 748; stic
     set $rofi_cfg /home/master/.cache/wal/colors-rofi-dark.rasi
     bindsym $mod+d exec --no-startup-id rofi -config $rofi_cfg -show run -disable-history -auto-select
 	bindsym $mod+c exec --no-startup-id rofi -config $rofi_cfg -show calc -disable-history -auto-select
+	bindsym $mod+k exec --no-startup-id /home/master/.config/rofi/cal | rofi -dmenu -config $rofi_cfg
 
     # Drag floating windows by holding down $mod and left mouse button.
     # Resize them with right mouse button + $mod.
