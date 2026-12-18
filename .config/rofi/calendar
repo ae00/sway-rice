@@ -1,4 +1,4 @@
-python3 - <<'PY' | rofi -dmenu -markup-rows -config /home/master/.cache/wal/colors-rofi-dark.rasi -theme-str 'window { width: 14%; } listview { scrollbar: false; }'
+python3 - <<'PY' | rofi -dmenu -markup-rows -config /home/master/.cache/wal/colors-rofi-dark.rasi -theme-str 'window { width: 14%; } listview { scrollbar: false; } mainbox { children: [listview]; }'
 import calendar
 import datetime
 import re
