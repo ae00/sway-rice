@@ -1,0 +1,10 @@
+today=$(date +%-d)
+cal | python3 -c '
+import re, sys
+day = sys.argv[1]
+text = sys.stdin.read()
+print(re.sub(r"(?<!\S)" + re.escape(day) + r"(?!\S)",
+             lambda m: f"<span foreground=\"#ff5555\"><b>{m.group()}</b></span>",
+             text),
+      end="")
+' "$today" | rofi -dmenu -markup-rows -config /home/master/.cache/wal/colors-rofi-dark.rasi
