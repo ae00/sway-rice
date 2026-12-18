@@ -36,4 +36,9 @@ button:hover {
 }
 #custom-status {
 	border-bottom:1px solid red;
+	margin-right:20px;
+}
+#custom-calendar {
+	margin-right:20px;
+	color:#4f4f4f;
 }
