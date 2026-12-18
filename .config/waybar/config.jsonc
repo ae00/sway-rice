@@ -8,6 +8,7 @@
 		"sway/window"
 	],
 	"modules-right": [
+		"custom/calendar",
 		"custom/statictext",
 		"custom/status"
 	],
@@ -19,5 +20,9 @@
 		"exec": "/home/master/.config/waybar/return.sh",
 		"format": "{}",
 		"interval": 1
+	},
+	"custom/calendar": {
+		"format": "Calendar",
+		"on-click": "~/.config/rofi/calendar"
 	}
 }
