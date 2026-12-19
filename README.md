@@ -7,4 +7,3 @@ Sway backup files
 - conky
 - swaylock-effects
 - sddm
-- rofi-power-menu
