@@ -10,19 +10,20 @@
 	"modules-right": [
 		"custom/calendar",
 		"custom/statictext",
-		"custom/status"
+		"custom/swayidle"
 	],
 	"custom/statictext": {
 		"format": "Lockscreen is  ",
 		"interval": 0
 	},
-	"custom/status": {
-		"exec": "/home/master/.config/waybar/return.sh",
-		"format": "{}",
-		"interval": 1
-	},
 	"custom/calendar": {
 		"format": "Calendar",
 		"on-click": "~/.config/rofi/calendar"
+	},
+	"custom/swayidle": {
+		"exec": "~/.config/waybar/swayidle-status.sh",
+		"return-type": "json",
+		"interval": 2,
+		"format": "{}"
 	}
 }
