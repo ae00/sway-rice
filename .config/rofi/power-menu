@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+choice=$(printf 'Lock screen\nLog out\nReboot computer\nShutdown computer\n' |
+  rofi -dmenu -i -no-input \
+    -theme-str 'element-text { horizontal-align: 0.5; }' \
+    -theme-str 'window { width: 20%; height: 15%; }' \
+    -theme-str 'inputbar { enabled: false; }' \
+    -theme-str 'listview { scrollbar: false; }' \
+    -config /home/master/.cache/wal/colors-rofi-dark.rasi)
+
+case "$choice" in
+  "Lock screen")
+    swaylock
+    ;;
+  "Log out")
+    swaymsg exit
+    ;;
+  "Reboot computer")
+    systemctl reboot
+    ;;
+  "Shutdown computer")
+    systemctl poweroff
+    ;;
+esac
