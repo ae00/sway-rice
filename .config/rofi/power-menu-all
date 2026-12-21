@@ -4,7 +4,7 @@ rofi_config=/home/master/.cache/wal/colors-rofi-dark.rasi
 
 choice=$(printf '%s\n' \
   'Lock screen' \
-  'Toggle lockscreen on/off' \
+  'Turn lockscreen countdown on/off' \
   'Log out' \
   'Reboot' \
   'Shutdown' |
