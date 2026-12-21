@@ -1,4 +1,4 @@
-Sway backup files
+Super dirty Sway backup files
 - sway
 - qutebrowser
 - pywal
