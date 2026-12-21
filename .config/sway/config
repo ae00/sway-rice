@@ -70,11 +70,11 @@ client.background       #ffffff
 #bindsym $mod+Shift+x exec killall swayidle && exec notify-send "Lockscreen turned off"
 
 exec ~/.local/bin/swayidle-start
-bindsym $mod+x exec ~/.local/bin/swayidle-menu
+#bindsym $mod+x exec ~/.local/bin/swayidle-menu
 
 # Start lockscreen
-set $lock exec bash ~/.config/swaylock/lock
-bindsym $mod+l exec $lock
+#set $lock exec bash ~/.config/swaylock/lock
+#bindsym $mod+l exec $lock
 
 # Floating windows
 for_window [app_id="org.pulseaudio.pavucontrol"] floating on
