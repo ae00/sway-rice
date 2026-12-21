@@ -1,6 +1,6 @@
 #!/bin/sh
 
-. "$HOME/.config/sway/idle-timeouts.conf"
+. "$HOME/.config/timeout/idle-timeouts.conf"
 
 pgrep -x swayidle >/dev/null && exit 0
 
