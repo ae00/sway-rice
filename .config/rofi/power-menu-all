@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 rofi_config=/home/master/.cache/wal/colors-rofi-dark.rasi
+. "$HOME/.config/sway/idle-timeouts.conf"
 
 choice=$(printf '%s\n' \
   'Lock screen' \
@@ -20,7 +21,7 @@ case "$choice" in
     swaylock
     ;;
 
-  'Toggle lockscreen on/off')
+  'Turn lockscreen countdown on/off')
     idle_choice=$(printf '%s\n' \
       'Turn swayidle on' \
       'Turn swayidle off' |
@@ -35,11 +36,11 @@ case "$choice" in
       'Turn swayidle on')
         if ! pgrep -x swayidle >/dev/null; then
           swayidle -w \
-            timeout 240 'notify-send "1 minutes until lock"' \
-            timeout 300 'swaylock -f -c 000000 -C /home/master/.config/swaylock/config --clock --indicator-radius 60 --ring-color 161616 --fade-in 2 --grace 3' \
-            timeout 310 'swaymsg "output * dpms off"' \
+            timeout "$IDLE_WARNING" 'notify-send "1 minute until lock"' \
+            timeout "$IDLE_LOCK" 'swaylock -f -c 000000 -C /home/master/.config/swaylock/config --clock --indicator-radius 60 --ring-color 161616 --fade-in 2 --grace 3' \
+            timeout "$IDLE_DPMS_OFF" 'swaymsg "output * dpms off"' \
             resume 'swaymsg "output * dpms on"' \
-            timeout 10 'pgrep -x swaylock >/dev/null && swaymsg "output * dpms off"' \
+            timeout "$IDLE_LOCKED_DPMS_OFF" 'pgrep -x swaylock >/dev/null && swaymsg "output * dpms off"' \
             resume 'swaymsg "output * dpms on"' \
             before-sleep 'swaylock -c 000000 -C /home/master/.config/swaylock/config' &
 
