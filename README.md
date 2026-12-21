@@ -7,3 +7,7 @@ Super dirty Sway backup files
 - conky
 - swaylock-effects
 - sddm
+
+swayidle countdown files 
+- .local/bin/swayidle-start
+- .config/rofi/power-menu-all
