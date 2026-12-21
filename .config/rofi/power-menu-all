@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+
+rofi_config=/home/master/.cache/wal/colors-rofi-dark.rasi
+
+choice=$(printf '%s\n' \
+  'Lock screen' \
+  'Toggle lockscreen on/off' \
+  'Log out' \
+  'Reboot' \
+  'Shutdown' |
+  rofi -dmenu -i -no-input \
+    -theme-str 'element-text { horizontal-align: 0.5; }' \
+    -theme-str 'window { width: 20%; height: 15%; }' \
+    -theme-str 'inputbar { enabled: false; }' \
+    -theme-str 'listview { scrollbar: false; }' \
+    -config "$rofi_config")
+
+case "$choice" in
+  'Lock screen')
+    swaylock
+    ;;
+
+  'Toggle lockscreen on/off')
+    idle_choice=$(printf '%s\n' \
+      'Turn swayidle on' \
+      'Turn swayidle off' |
+      rofi -dmenu -i -no-custom -p 'Toggle lockscreen on/off' \
+        -theme-str 'window { width: 20%; height: 10%; }' \
+        -theme-str 'element-text { horizontal-align: 0.5; }' \
+        -theme-str 'inputbar { enabled: false; }' \
+        -theme-str 'listview { scrollbar: false; }' \
+        -config "$rofi_config")
+
+    case "$idle_choice" in
+      'Turn swayidle on')
+        if ! pgrep -x swayidle >/dev/null; then
+          swayidle -w \
+            timeout 240 'notify-send "1 minutes until lock"' \
+            timeout 300 'swaylock -f -c 000000 -C /home/master/.config/swaylock/config --clock --indicator-radius 60 --ring-color 161616 --fade-in 2 --grace 3' \
+            timeout 310 'swaymsg "output * dpms off"' \
+            resume 'swaymsg "output * dpms on"' \
+            timeout 10 'pgrep -x swaylock >/dev/null && swaymsg "output * dpms off"' \
+            resume 'swaymsg "output * dpms on"' \
+            before-sleep 'swaylock -c 000000 -C /home/master/.config/swaylock/config' &
+
+          sleep 0.5
+        fi
+
+        if pgrep -x swayidle >/dev/null; then
+          notify-send 'Lockscreen' 'swayidle is on'
+        else
+          notify-send 'Lockscreen' 'Failed to start swayidle'
+        fi
+        ;;
+
+      'Turn swayidle off')
+        pkill -x swayidle 2>/dev/null || true
+        notify-send 'Lockscreen' 'swayidle is off'
+        ;;
+
+      *)
+        exit 0
+        ;;
+    esac
+    ;;
+
+  'Log out')
+    swaymsg exit
+    ;;
+
+  'Reboot')
+    systemctl reboot
+    ;;
+
+  'Shutdown')
+    systemctl poweroff
+    ;;
+
+  *)
+    exit 0
+    ;;
+esac
