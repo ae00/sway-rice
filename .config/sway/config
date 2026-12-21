@@ -11,6 +11,9 @@ set $term alacritty --config-file /home/master/.config/alacritty/alacritty-wayla
 # Your preferred application launcher
 set $menu wmenu-run
 
+# Audio file
+set $audio paplay /home/master/.config/sway/audio/alert.mp3
+
 ### Output configuration
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
