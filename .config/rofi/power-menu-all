@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 rofi_config=/home/master/.cache/wal/colors-rofi-dark.rasi
-. "$HOME/.config/sway/idle-timeouts.conf"
+. "$HOME/.config/timeout/idle-timeouts.conf"
 
 choice=$(printf '%s\n' \
   'Lock screen' \
