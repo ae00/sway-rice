@@ -41,3 +41,8 @@ alias lock="swaylock -i /home/master/.config/wallpaper/archlinux-red.png"
 
 #PS1='[\u@\h \W]\$ '
 PS1='\[\e[38;5;244m\]>\[\e[0m\] \[\e[38;5;196m\]\u\[\e[0m\] \w \[\e[38;5;244m\]:\[\e[0m\] '
+
+exit() {
+	paplay /home/master/.config/sway/audio/close.mp3 >/dev/null 2>&1 </dev/null &
+	builtin exit
+}
