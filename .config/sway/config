@@ -237,8 +237,8 @@ bindsym $mod+r mode "resize"
 
 include /etc/sway/config.d/*
 
-exec --no-startup-id conky	-c /home/master/.config/conky/top;
-exec --no-startup-id conky	-c /home/master/.config/conky/right;
-exec --no-startup-id swaybg	-i /home/master/.config/wallpaper/archlinux-red.png;
-exec --no-startup-id waybar	-c /home/master/.config/waybar/config.jsonc;
+exec --no-startup-id conky	-c ~/.config/conky/top;
+exec --no-startup-id conky	-c ~/.config/conky/right;
+exec --no-startup-id swaybg	-i ~/.config/wallpaper/archlinux-red.png;
+exec --no-startup-id waybar	-c ~/.config/waybar/config.jsonc;
 exec_always --no-startup-id $audio_login
