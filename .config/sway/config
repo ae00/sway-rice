@@ -19,7 +19,7 @@ set $audio_close paplay ~/.config/sway/audio/close.mp3 --volume=40000
 ### Output configuration
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
-output * bg /home/master/.config/wallpaper/archlinux-red.png fill
+output * bg ~/.config/wallpaper/archlinux-red.png fill
 ### Input configuration
 input type:keyboard {
 		xkb_layout "se"
