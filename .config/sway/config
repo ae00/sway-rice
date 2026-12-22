@@ -34,7 +34,7 @@ gaps outer 30
 gaps right 120
 
 # Client colors
-include "/home/master/.cache/wal/colors-sway"
+include "~/.cache/wal/colors-sway"
 
 # Borders
 hide_edge_borders smart
