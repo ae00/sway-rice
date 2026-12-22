@@ -13,6 +13,7 @@ set $menu wmenu-run
 
 # Audio file
 set $audio paplay /home/master/.config/sway/audio/alert.mp3
+set $login paplay /home/master/.config/sway/audio/login.mp3
 
 ### Output configuration
 #
@@ -239,3 +240,4 @@ exec --no-startup-id conky	-c /home/master/.config/conky/top;
 exec --no-startup-id conky	-c /home/master/.config/conky/right;
 exec --no-startup-id swaybg	-i /home/master/.config/wallpaper/archlinux-red.png;
 exec --no-startup-id waybar	-c /home/master/.config/waybar/config.jsonc;
+exec_always --no-startup-id $login
