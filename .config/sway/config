@@ -12,9 +12,9 @@ set $term alacritty --config-file /home/master/.config/alacritty/alacritty-wayla
 set $menu wmenu-run
 
 # Audio file
-set $menu paplay /home/master/.config/sway/audio/menu.mp3
-set $login paplay /home/master/.config/sway/audio/login.mp3
-set $close paplay /home/master/.config/sway/audio/close.mp3
+set $menu paplay /home/master/.config/sway/audio/menu.mp3 --volume=40000
+set $login paplay /home/master/.config/sway/audio/login.mp3 --volume=40000
+set $close paplay /home/master/.config/sway/audio/close.mp3 --volume=40000
 
 ### Output configuration
 #
