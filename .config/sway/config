@@ -105,11 +105,11 @@ bindsym $mod+i floating toggle; resize set 546 307; move position 1166 748; stic
 
     # Start your launcher
     # Rofi launcher
-    set $rofi_cfg /home/master/.cache/wal/colors-rofi-dark.rasi
+    set $rofi_cfg ~/.cache/wal/colors-rofi-dark.rasi
     bindsym $mod+d exec --no-startup-id rofi -config $rofi_cfg -show run -disable-history -auto-select -theme-str 'window { width: 30%; height: 15%; location: center; } element { children: [ element-text ]; } element-text { expand: true; horizontal-align: 0.5; }' & $audio_menu
     bindsym $mod+c exec --no-startup-id rofi -config $rofi_cfg -show calc -disable-history -auto-select -theme-str 'window { width: 40%; }' -theme-str 'window { height: 10%; }' & $audio_menu
-    bindsym $mod+k exec --no-startup-id sh /home/master/.config/rofi/calendar & $audio_menu
-    bindsym $mod+p exec --no-startup-id bash /home/master/.config/rofi/power-menu-all & $audio_menu
+    bindsym $mod+k exec --no-startup-id sh ~/.config/rofi/calendar & $audio_menu
+    bindsym $mod+p exec --no-startup-id bash ~/.config/rofi/power-menu-all & $audio_menu
 
     # Drag floating windows by holding down $mod and left mouse button.
     # Resize them with right mouse button + $mod.
