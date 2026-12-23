@@ -1,0 +1,16 @@
+#!/bin/sh
+# chmod +x ~/.local/bin/audio-mute
+
+ROFI_THEME='window { width: 15%; }
+listview { lines: 2; scrollbar: false; }
+inputbar { enabled: false; }
+element-text { horizontal-align: 0.5; }
+'
+
+if wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED; then
+    choice=$(printf 'Unmute\n' | rofi -dmenu -p 'Audio' -config ~/.cache/wal/colors-rofi-dark.rasi -theme-str "$ROFI_THEME")
+    [ "$choice" = "Unmute" ] && wpctl set-mute @DEFAULT_AUDIO_SINK@ 0
+else
+    choice=$(printf 'Mute\n' | rofi -dmenu -p 'Audio' -config ~/.cache/wal/colors-rofi-dark.rasi -theme-str "$ROFI_THEME")
+    [ "$choice" = "Mute" ] && wpctl set-mute @DEFAULT_AUDIO_SINK@ 1
+fi
