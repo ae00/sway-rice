@@ -9,21 +9,32 @@
 	],
 	"modules-right": [
 		"custom/calendar",
-		"custom/statictext",
-		"custom/swayidle"
+		"custom/idletext",
+		"custom/idle",
+		"custom/audiotext",
+		"custom/audio"
 	],
-	"custom/statictext": {
-		"format": "Lockscreen is  ",
-		"interval": 0
-	},
 	"custom/calendar": {
 		"format": "Calendar",
 		"on-click": "~/.config/rofi/calendar"
 	},
-	"custom/swayidle": {
+	"custom/idletext": {
+		"format": "|    Lockscreen is  ",
+		"interval": 0
+	},
+	"custom/idle": {
 		"exec": "~/.config/waybar/swayidle-status.sh",
 		"return-type": "json",
 		"interval": 2,
 		"format": "{}"
+	},
+	"custom/audiotext": {
+		"format": "|    Audio is  "
+	},
+	"custom/audio": {
+		"exec": "~/.config/waybar/scripts/audio-status.sh",
+		"return-type": "json",
+		"interval": 1,
+		"tooltip": true
 	}
 }
