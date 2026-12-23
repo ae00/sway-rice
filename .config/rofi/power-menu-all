@@ -37,7 +37,7 @@ case "$choice" in
         if ! pgrep -x swayidle >/dev/null; then
           swayidle -w \
             timeout "$IDLE_WARNING" 'notify-send "1 minute until lock" && paplay --volume=20000 ~/.config/sway/audio/swayidle.mp3' \
-            timeout "$IDLE_LOCK" 'swaylock -f -c 000000 -C /home/master/.config/swaylock/config --clock --indicator-radius 60 --ring-color 161616 --fade-in 2 --grace 3' \
+            timeout "$IDLE_LOCK" 'swaylock -f -c 000000 -C /home/master/.config/swaylock/config --clock --indicator-radius 60 --ring-color 161616 --fade-in 2 --grace 3 && paplay ~/.config/sway/audio/lock.mp3' \
             timeout "$IDLE_DPMS_OFF" 'swaymsg "output * dpms off"' \
             resume 'swaymsg "output * dpms on"' \
             timeout "$IDLE_LOCKED_DPMS_OFF" 'pgrep -x swaylock >/dev/null && swaymsg "output * dpms off"' \
