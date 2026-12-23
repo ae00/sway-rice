@@ -8,6 +8,7 @@ Super dirty Sway backup files
 - swaylock-effects
 - sddm
 - libpulse (paplay)
+- rofi
 
 swayidle countdown files 
 - .local/bin/swayidle-start
