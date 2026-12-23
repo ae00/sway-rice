@@ -23,7 +23,7 @@
 		"interval": 0
 	},
 	"custom/idle": {
-		"exec": "~/.config/waybar/swayidle-status.sh",
+		"exec": "~/.config/waybar/scripts/swayidle-status.sh",
 		"return-type": "json",
 		"interval": 2,
 		"format": "{}"
