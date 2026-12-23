@@ -7,6 +7,7 @@ Super dirty Sway backup files
 - conky
 - swaylock-effects
 - sddm
+- libpulse (paplay)
 
 swayidle countdown files 
 - .local/bin/swayidle-start
