@@ -98,8 +98,8 @@ bindsym $mod+i floating toggle; resize set 546 307; move position 1166 748; stic
 # Basics:
 #
     # Start a terminal
-    bindsym $mod+Return exec $term
-    bindsym mod5+Return exec $term
+    bindsym $mod+Return exec $term & $audio_open
+    bindsym mod5+Return exec $term & $audio_open
 
     # Kill focused window
     bindsym $mod+Shift+q kill ; exec $audio_close
