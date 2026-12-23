@@ -9,8 +9,8 @@ element-text { horizontal-align: 0.5; }
 
 if wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED; then
     choice=$(printf 'Unmute\n' | rofi -dmenu -p 'Audio' -config ~/.cache/wal/colors-rofi-dark.rasi -theme-str "$ROFI_THEME" -mesg '  Press to unmute audio')
-    [ "$choice" = "Unmute" ] && wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 && notify-send "Audio unmuted"
+    [ "$choice" = "Unmute" ] && wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 && notify-send "Audio" "Audio unmuted"
 else
     choice=$(printf 'Mute\n' | rofi -dmenu -p 'Audio' -config ~/.cache/wal/colors-rofi-dark.rasi -theme-str "$ROFI_THEME" -mesg '  Press to mute audio')
-    [ "$choice" = "Mute" ] && wpctl set-mute @DEFAULT_AUDIO_SINK@ 1 && notify-send "Audio muted"
+    [ "$choice" = "Mute" ] && wpctl set-mute @DEFAULT_AUDIO_SINK@ 1 && notify-send "Audio" "Audio muted"
 fi
