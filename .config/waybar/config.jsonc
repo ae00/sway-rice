@@ -8,33 +8,10 @@
 		"sway/window"
 	],
 	"modules-right": [
-		"custom/calendar",
-		"custom/idletext",
-		"custom/idle",
-		"custom/audiotext",
-		"custom/audio"
+		"custom/calendar"
 	],
 	"custom/calendar": {
 		"format": "Calendar",
 		"on-click": "~/.config/rofi/calendar"
-	},
-	"custom/idletext": {
-		"format": "|    Lockscreen is  ",
-		"interval": 0
-	},
-	"custom/idle": {
-		"exec": "~/.config/waybar/scripts/swayidle-status.sh",
-		"return-type": "json",
-		"interval": 2,
-		"format": "{}"
-	},
-	"custom/audiotext": {
-		"format": "|    Audio is  "
-	},
-	"custom/audio": {
-		"exec": "~/.config/waybar/scripts/audio-status.sh",
-		"return-type": "json",
-		"interval": 1,
-		"tooltip": true
 	}
 }
