@@ -23,7 +23,7 @@ conky.config = {
 };
 
 conky.text = [[
-${font sans:size=11}${color1}Time
+${font sans:size=10}${color1}Time
 ${color ffffff}${time %H:%M:%S}
 
 ${color1}Full date
@@ -79,4 +79,8 @@ ${color ffffff}${execi 1 /home/master/.config/conky/script/swayidle-status.sh}
 
 ${color1}Audio
 ${color ffffff}${execi 1 /home/master/.config/conky/script/audio-status.sh}
+
+${color1}Arch updates
+${color ffffff}${execi 100 checkupdates | wc -l} pkgs
+]];
 ]];
