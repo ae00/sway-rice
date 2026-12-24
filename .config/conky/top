@@ -12,13 +12,12 @@ conky.config = {
 	out_to_x=false,
 	out_to_wayland=true,
 
-	color1 = '#B00526',
+	color1 = '#B00526'
 
 };
 
 conky.text = [[
 ${color1}Sweclockers${color #ffffff} : ${rss https://www.sweclockers.com/feeds/nyheter 100 item_titles 1 }${color #919191} | \
 ${color1}Aftonbladet${color #ffffff} : ${rss https://rss.aftonbladet.se/rss2/small/pages/sections/senastenytt/ 100 item_titles 1 }${color #919191}${color #919191} | \
-${color1}Arch updates ${color #ffffff} : ${execi 100 checkupdates | wc -l} packages ${color #919191}| \
-${color1} Next holiday ${color #ffffff}: ${execi 100 python /home/master/.config/conky/holiday-2026.py}
+${color1} Next holiday ${color #ffffff}: ${execi 100 python /home/master/.config/conky/script/holiday-2026.py}
 ]];
