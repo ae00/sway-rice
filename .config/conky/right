@@ -19,7 +19,7 @@ conky.config = {
 	draw_graph_borders = false,
 	out_to_x=false,
 	out_to_wayland=true,
-	color1 = '#B00526',
+	color1 = '#B00526'
 };
 
 conky.text = [[
@@ -73,4 +73,10 @@ ${color ffffff}${wireless_link_qual_perc wlan0}%
 
 ${color1}Battery
 ${color ffffff}${battery_percent BAT1}%
+
+${color1}Swayidle
+${color ffffff}${execi 1 /home/master/.config/conky/script/swayidle-status.sh}
+
+${color1}Audio
+${color ffffff}${execi 1 /home/master/.config/conky/script/audio-status.sh}
 ]];
