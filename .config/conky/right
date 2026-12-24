@@ -81,6 +81,5 @@ ${color1}Audio
 ${color ffffff}${execi 1 /home/master/.config/conky/script/audio-status.sh}
 
 ${color1}Arch updates
-${color ffffff}${execi 100 checkupdates | wc -l} pkgs
-]];
+${color ffffff}${execi 100 checkupdates | wc -l} ${color b5b5b5}pkgs
 ]];
