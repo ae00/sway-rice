@@ -24,7 +24,8 @@ conky.config = {
 
 conky.text = [[
 ${font sans:size=10}${color1}Time
-${color ffffff}${time %H:%M:%S}
+#${color ffffff}${time %H:%M:%S}
+${color ffffff}${time %H:%M}${color b5b5b5}:${time %S}${color}
 
 ${color1}Full date
 ${color ffffff}${time %d.%m.%Y}
