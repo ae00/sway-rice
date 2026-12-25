@@ -34,19 +34,7 @@ button:hover {
 #custom-idletext, #custom-audiotext {
 	color:#4f4f4f;
 }
-#custom-status {
-	border-bottom:1px solid red;
-	margin-right:20px;
-}
 #custom-calendar, #custom-conky-idle-text {
 	margin-right:10px;
 	color:#4f4f4f;
-}
-#custom-power {
-	margin-right:20px;
-	color:#4f4f4f;
-}
-#custom-idle, #custom-audio {
-	margin-right:10px;
-	border-bottom:1px solid red;
 }
