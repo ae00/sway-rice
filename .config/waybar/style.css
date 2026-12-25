@@ -31,8 +31,8 @@ button:hover {
 	color:#ffffff;
 	border-bottom:1px solid red;
 }
-#custom-idletext {
-	color:#4f4f4f;
+#custom-conky-idle {
+	color:#ffffff;
 }
 #custom-calendar, #custom-conky-idle-text {
 	margin-right:10px;
