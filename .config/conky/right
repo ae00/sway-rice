@@ -48,7 +48,8 @@ ${color ffffff}${cpu cpu0}${color b5b5b5}%
 ${color 333333}${cpubar 20 5}
 
 ${color1}RAM
-${color ffffff}${memperc}${color b5b5b5}% ${color ffffff}/ ${memmax}
+#${color ffffff}${memperc}${color b5b5b5}% ${color ffffff}/ ${memmax}
+${color ffffff}${memperc}${color b5b5b5}% ${color ffffff}/ ${color ffffff}${execi 60 awk '/MemTotal/ {printf "%.1f", $2/1048576}' /proc/meminfo}${color b5b5b5} GiB${color}
 ${color 333333}${membar 20 5}
 
 ${color1}Disk space
