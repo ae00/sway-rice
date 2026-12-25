@@ -8,10 +8,21 @@
 		"sway/window"
 	],
 	"modules-right": [
-		"custom/calendar"
+		"custom/calendar",
+		"custom/conky-idle-text",
+		"custom/conky-idle"
 	],
 	"custom/calendar": {
 		"format": "Calendar",
 		"on-click": "~/.config/rofi/calendar"
+	},
+	"custom/conky-idle-text": {
+		"format": "|  Lockscren"
+	},
+	"custom/conky-idle": {
+		"exec": "/home/master/.local/bin/idle-countdown",
+		"interval": 1,
+		"format": "{}",
+		"tooltip": false
 	}
 }
