@@ -40,7 +40,7 @@ ${color ffffff}${time %B}
 
 ${color1}Uptime
 # ${color ffffff}${uptime}
-${color ffffff}${execi 1 awk '{s=int($1); printf "%d",s/3600}' /proc/uptime}${color b5b5b5}h  ${color ffffff}${execi 1 awk '{s=int($1); printf "%d",int(s/60)%60}' /proc/uptime}${color b5b5b5}m  ${color ffffff}${execi 1 awk '{s=int($1); printf "%d",s%60}' /proc/uptime}${color b5b5b5}s${color}
+${color ffffff}${execi 1 awk '{s=int($1); printf "%d",s/3600}' /proc/uptime}${color b5b5b5}h ${color ffffff}${execi 1 awk '{s=int($1); printf "%d",int(s/60)%60}' /proc/uptime}${color b5b5b5}m ${color ffffff}${execi 1 awk '{s=int($1); printf "%d",s%60}' /proc/uptime}${color b5b5b5}s${color}
 
 ${color1}CPU
 ${color ffffff}${cpu cpu0}${color b5b5b5}%
