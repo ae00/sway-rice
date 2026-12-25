@@ -31,10 +31,10 @@ button:hover {
 	color:#ffffff;
 	border-bottom:1px solid red;
 }
-#custom-conky-idle {
-	color:#ffffff;
-}
-#custom-calendar, #custom-conky-idle-text {
+#custom-calendar, #custom-idle-countdown-text {
 	margin-right:10px;
 	color:#4f4f4f;
+}
+#custom-idle-countdown {
+	color:#ffffff;
 }
