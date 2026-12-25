@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Countdown in pywal for lockscreen
+
+state="${XDG_RUNTIME_DIR:-/tmp}/conky-idle-start"
+limit=300
+now=$(date +%s)
+
+if [[ -r "$state" ]] && read -r started < "$state" && [[ "$started" =~ ^[0-9]+$ ]]; then
+    elapsed=$((now - started))
+    (( elapsed < 0 )) && elapsed=0
+    remaining=$((limit - elapsed))
+    (( remaining < 0 )) && remaining=0
+
+    if (( elapsed < 10 )); then
+        printf '00:00\n'
+    else
+        printf '%02d:%02d\n' "$((remaining / 60))" "$((remaining % 60))"
+    fi
+else
+    printf '00:00\n'
+fi
