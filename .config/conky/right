@@ -42,19 +42,19 @@ ${color1}Uptime
 ${color ffffff}${uptime}
 
 ${color1}CPU
-${color ffffff}${cpu cpu0}%
+${color ffffff}${cpu cpu0}${color b5b5b5}%
 ${color 333333}${cpubar 20 5}
 
 ${color1}RAM
-${color ffffff}${memperc}% / ${memmax}
+${color ffffff}${memperc}${color b5b5b5}% ${color ffffff}/ ${memmax}
 ${color 333333}${membar 20 5}
 
 ${color1}Disk space
 ${color #ffffff}${execi 60 df -BG --output=used,size /home | awk 'NR==2 {print $1 "/" $2}'}
 
 ${color1}Network
-${color1}U ${color ffffff}${upspeed wlan0}
-${color1}D ${color ffffff}${downspeed wlan0}
+${color b5b5b5}U ${color ffffff}${upspeed wlan0}
+${color b5b5b5}D ${color ffffff}${downspeed wlan0}
 
 ${color1}Hostname
 ${color ffffff}${nodename}
@@ -69,10 +69,10 @@ ${color1}Kernel
 ${color ffffff}${exec uname -r}
 
 ${color1}WIFI Quality
-${color ffffff}${wireless_link_qual_perc wlan0}%
+${color ffffff}${wireless_link_qual_perc wlan0}${color b5b5b5}%
 
 ${color1}Battery
-${color ffffff}${battery_percent BAT1}%
+${color ffffff}${battery_percent BAT1}${color b5b5b5}%
 
 ${color1}Swayidle
 ${color ffffff}${execi 1 /home/master/.config/conky/script/swayidle-status.sh}
