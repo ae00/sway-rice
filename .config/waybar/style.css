@@ -38,7 +38,7 @@ button:hover {
 	border-bottom:1px solid red;
 	margin-right:20px;
 }
-#custom-calendar {
+#custom-calendar, #custom-conky-idle-text {
 	margin-right:10px;
 	color:#4f4f4f;
 }
