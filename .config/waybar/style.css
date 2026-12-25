@@ -31,7 +31,7 @@ button:hover {
 	color:#ffffff;
 	border-bottom:1px solid red;
 }
-#custom-idletext, #custom-audiotext {
+#custom-idletext {
 	color:#4f4f4f;
 }
 #custom-calendar, #custom-conky-idle-text {
