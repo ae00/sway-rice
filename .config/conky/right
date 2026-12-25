@@ -51,7 +51,8 @@ ${color ffffff}${memperc}${color b5b5b5}% ${color ffffff}/ ${memmax}
 ${color 333333}${membar 20 5}
 
 ${color1}Disk space
-${color #ffffff}${execi 60 df -BG --output=used,size /home | awk 'NR==2 {print $1 "/" $2}'}
+#${color #ffffff}${execi 60 df -BG --output=used,size /home | awk 'NR==2 {print $1 "/" $2}'}
+${color ffffff}${execi 60 df -BG --output=used /home | awk 'NR==2 {gsub(/G/,"",$1); print $1}'}${color b5b5b5}G/${color ffffff}${execi 60 df -BG --output=size /home | awk 'NR==2 {gsub(/G/,"",$1); print $1}'}${color b5b5b5}G${color}
 
 ${color1}Network
 ${color b5b5b5}U ${color ffffff}${upspeed wlan0}
