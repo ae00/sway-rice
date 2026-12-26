@@ -5,6 +5,9 @@
 pgrep -x swayidle >/dev/null && exit 0
 
 swayidle -w \
+    timeout 60 'echo "Lock < 4min" > /tmp/conky-idle; (sleep 5; echo "" > /tmp/conky-idle) &' \
+    timeout 120 'echo "Lock < 3 min" > /tmp/conky-idle; (sleep 5; echo "" > /tmp/conky-idle) &' \
+    timeout 180 'echo "Lock < 2 min" > /tmp/conky-idle; (sleep 5; echo "" > /tmp/conky-idle) &' \
     timeout "$IDLE_WARNING" 'notify-send "1 minutes until lock" && paplay --volume=20000 ~/.config/sway/audio/swayidle.mp3' \
     timeout "$IDLE_LOCK" 'swaylock -f -c 000000 -C /home/master/.config/swaylock/config --clock --indicator-radius 60 --ring-color 161616 --fade-in 2 --grace 3 && paplay ~/.config/sway/audio/lock.mp3' \
     timeout "$IDLE_DPMS_OFF" 'swaymsg "output * dpms off"' \
