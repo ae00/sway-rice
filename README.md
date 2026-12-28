@@ -10,7 +10,7 @@ Super dirty Sway backup files
 - libpulse (paplay)
 - rofi
 
-- swayidle countdown files 
+swayidle countdown files 
 
 Start in sway config file
 - .local/bin/swayidle-start
