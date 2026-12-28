@@ -20,4 +20,6 @@ swayidle countdown files
 .config/rofi/power-menu-all
 
 * Countdown file
+
+
 .config/timeout/idle-timeouts.conf
