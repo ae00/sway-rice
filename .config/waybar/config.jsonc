@@ -18,11 +18,11 @@
 	},
 	"custom/conky-idle-text": {
 		"format": "|  Lockscren"
-	},
+	}/*,
 	"custom/conky-idle": {
 		"exec": "/home/master/.local/bin/idle-countdown",
 		"interval": 1,
 		"format": "{}",
 		"tooltip": false
-	}
+	}*/
 }
