@@ -11,7 +11,7 @@ Super dirty Sway backup files
 - rofi
 
 
-
+Lockscreen files
 .local/bin/swayidle-start
 
 .config/rofi/power-menu-all
