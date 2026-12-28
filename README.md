@@ -13,5 +13,7 @@ Super dirty Sway backup files
 
 
 .local/bin/swayidle-start
+
 .config/rofi/power-menu-all
+
 .config/timeout/idle-timeouts.conf
