@@ -13,10 +13,11 @@ Super dirty Sway backup files
 swayidle countdown files 
 
 * Start in sway config file
-- .local/bin/swayidle-start
+
+.local/bin/swayidle-start
 
 * Menu for rofi
-- .config/rofi/power-menu-all
+.config/rofi/power-menu-all
 
 * Countdown file
-- .config/timeout/idle-timeouts.conf
+.config/timeout/idle-timeouts.conf
