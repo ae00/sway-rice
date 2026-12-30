@@ -8,7 +8,7 @@
 		"sway/window"
 	],
 	"modules-right": [
-		"custom/calendar"
+
 	]/*
 	"custom/calendar": {
 		"format": "Calendar",
