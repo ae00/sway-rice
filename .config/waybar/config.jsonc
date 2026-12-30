@@ -8,14 +8,12 @@
 		"sway/window"
 	],
 	"modules-right": [
-		"custom/calendar",
-		"custom/conky-idle-text",
-		"custom/conky-idle"
-	],
+		"custom/calendar"
+	]/*
 	"custom/calendar": {
 		"format": "Calendar",
 		"on-click": "~/.config/rofi/calendar"
-	}/*,
+	}
 	"custom/conky-idle-text": {
 		"format": "|  Lockscren"
 	},
