@@ -52,7 +52,10 @@ client.unfocused	#000000 #000000 #ffffff #000000 #000000
 client.background       #ffffff
 
 # Start lockscreen countdown on start
-exec ~/.local/bin/swayidle-start
+#exec ~/.local/bin/swayidle-start
+
+# Start swayidle
+exec_always --no-startup-id ~/.local/bin/swayidle-start
 
 # Floating windows
 for_window [app_id="org.pulseaudio.pavucontrol"] floating on
