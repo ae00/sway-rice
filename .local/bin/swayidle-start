@@ -9,9 +9,9 @@ swayidle -w \
     timeout 120 'echo "Lock < 3 min" > /tmp/conky-idle; (sleep 5; echo "" > /tmp/conky-idle) &' \
     timeout 180 'echo "Lock < 2 min" > /tmp/conky-idle; (sleep 5; echo "" > /tmp/conky-idle) &' \
     timeout "$IDLE_WARNING" 'notify-send "1 minutes until lock" && paplay --volume=20000 ~/.config/sway/audio/swayidle.mp3' \
-    timeout "$IDLE_LOCK" 'swaylock -f -c 000000 -C /home/master/.config/swaylock/config' \
+    timeout "$IDLE_LOCK" 'swaylock -f -c 000000 -C /home/master/.config/swaylock/config && paplay --volume=20000 ~/.config/sway/audio/lock.mp3' \
     timeout "$IDLE_DPMS_OFF" 'swaymsg "output * dpms off"' \
     resume 'swaymsg "output * dpms on"' \
     timeout "$IDLE_LOCKED_DPMS_OFF" 'pgrep -x swaylock >/dev/null && swaymsg "output * dpms off"' \
     resume 'swaymsg "output * dpms on"' \
-    before-sleep 'swaylock -c 000000 -C /home/master/.config/swaylock/config'
+    before-sleep 'swaylock -c 000000 -C /home/master/.config/swaylock/config && paplay --volume=20000 ~/.config/sway/audio/lock.mp3'
