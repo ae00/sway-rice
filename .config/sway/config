@@ -123,17 +123,18 @@ bindsym $mod+i floating toggle; resize set 546 307; move position 1166 748; stic
 #
 # Workspaces:
 #
+    set $workspace_sound exec paplay ~/.config/sway/audio/bubble.mp3 --volume 20000
     # Switch to workspace
-    bindsym $mod+1 workspace number 1
-    bindsym $mod+2 workspace number 2
-    bindsym $mod+3 workspace number 3
-    bindsym $mod+4 workspace number 4
-    bindsym $mod+5 workspace number 5
-    bindsym $mod+6 workspace number 6
-    bindsym $mod+7 workspace number 7
-    bindsym $mod+8 workspace number 8
-    bindsym $mod+9 workspace number 9
-    bindsym $mod+0 workspace number 10
+    bindsym $mod+1 workspace number 1; $workspace_sound
+    bindsym $mod+2 workspace number 2; $workspace_sound
+    bindsym $mod+3 workspace number 3; $workspace_sound
+    bindsym $mod+4 workspace number 4; $workspace_sound
+    bindsym $mod+5 workspace number 5; $workspace_Sound
+    bindsym $mod+6 workspace number 6; $workspace_sound
+    bindsym $mod+7 workspace number 7; $workspace_sound
+    bindsym $mod+8 workspace number 8; $workspace_sound
+    bindsym $mod+9 workspace number 9; $workspace_sound
+    bindsym $mod+0 workspace number 10; $workspace_sound
     # Move focused container to workspace
     bindsym $mod+Shift+1 move container to workspace number 1
     bindsym $mod+Shift+2 move container to workspace number 2
